@@ -16,7 +16,7 @@ export type NavItem = { id: string; label: string; short: string };
 
 export const navItems: NavItem[] = [
   { id: "genai", label: "AI & subtitles", short: "4.3" },
-  { id: "lab", label: "Subtitle lab", short: "CPL/CPS" },
+  { id: "lab", label: "LLM limits", short: "Limits" },
   { id: "editors", label: "Cloud editors", short: "4.4" },
   { id: "update", label: "2026 update", short: "Then vs now" },
   { id: "quality", label: "Quality", short: "Workflow" },

@@ -53,7 +53,7 @@ export function Quiz() {
     score === quiz.length
       ? { title: "Chapter-level mastery.", body: "You can explain both the constraint and the fix." }
       : score >= 2
-        ? { title: "A solid grasp.", body: "Revisit the one you missed, then try the subtitle lab again." }
+        ? { title: "A solid grasp.", body: "Revisit the one you missed, then review the behaviour patterns again." }
         : score >= 1
           ? { title: "The basics are there.", body: "The timing and 2026 pipeline ideas need one more pass." }
           : { title: "Worth another read.", body: "Start with the experiment in Section 4.3." };

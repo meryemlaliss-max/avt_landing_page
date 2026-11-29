@@ -1,6 +1,6 @@
 import { Hero } from "@/components/hero";
 import { LlmSection } from "@/components/llm-section";
-import { SubtitleLab } from "@/components/subtitle-lab";
+import { LimitsSection } from "@/components/limits-section";
 import { EditorsSection } from "@/components/editors-section";
 import { UpdateSection } from "@/components/update-section";
 import { QualitySection } from "@/components/quality-section";
@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <LlmSection />
-      <SubtitleLab />
+      <LimitsSection />
       <EditorsSection />
       <UpdateSection />
       <QualitySection />
