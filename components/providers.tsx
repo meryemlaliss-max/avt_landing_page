@@ -8,7 +8,6 @@ import {
   useMemo,
   useState,
 } from "react";
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { MotionConfig } from "framer-motion";
 import { SmoothScroll } from "@/components/smooth-scroll";
 
@@ -54,12 +53,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={value}>
-      <Tooltip.Provider delayDuration={140} skipDelayDuration={320}>
-        <MotionConfig reducedMotion="user">
-          <SmoothScroll />
-          {children}
-        </MotionConfig>
-      </Tooltip.Provider>
+      <MotionConfig reducedMotion="user">
+        <SmoothScroll />
+        {children}
+      </MotionConfig>
     </ThemeContext.Provider>
   );
 }

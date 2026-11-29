@@ -1,8 +1,6 @@
 "use client";
 
-import * as Tooltip from "@radix-ui/react-tooltip";
 import { motion, useReducedMotion } from "framer-motion";
-import { glossary } from "@/content/glossary";
 
 /* ------------------------------------------------------------------ */
 /* Scroll reveal                                                       */
@@ -33,51 +31,6 @@ export function Reveal({
 }
 
 /* ------------------------------------------------------------------ */
-/* Inline glossary term with tooltip                                   */
-/* ------------------------------------------------------------------ */
-export function Term({
-  children,
-  t,
-  definition,
-}: {
-  children: React.ReactNode;
-  t: string;
-  definition?: string;
-}) {
-  const entry = glossary.find(
-    (item) =>
-      item.term.toLowerCase() === t.toLowerCase() ||
-      item.short.toLowerCase() === t.toLowerCase(),
-  );
-  const body = definition ?? entry?.definition;
-
-  if (!body) return <>{children}</>;
-
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>
-        <button type="button" className="term">
-          {children}
-        </button>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Content
-          sideOffset={7}
-          collisionPadding={14}
-          className="z-[80] max-w-[19rem] rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 text-left text-[0.8rem] leading-relaxed text-[var(--ink)] shadow-[var(--shadow-lift)]"
-        >
-          <span className="mono mb-1 block text-[0.63rem] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
-            {entry?.term ?? t}
-          </span>
-          {body}
-          <Tooltip.Arrow className="fill-[var(--surface)]" width={11} height={5} />
-        </Tooltip.Content>
-      </Tooltip.Portal>
-    </Tooltip.Root>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Section heading                                                     */
 /* ------------------------------------------------------------------ */
 export function SectionHeading({
@@ -96,9 +49,7 @@ export function SectionHeading({
   return (
     <div
       className={
-        align === "center"
-          ? "mx-auto max-w-3xl text-center"
-          : "max-w-3xl"
+        align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"
       }
     >
       <p className="eyebrow" style={align === "center" ? { justifyContent: "center" } : undefined}>
@@ -107,7 +58,7 @@ export function SectionHeading({
       <h2 id={id} className="h2 scroll-mt-28">
         {title}
       </h2>
-      {lead ? <p className={`lead mt-5 ${align === "center" ? "mx-auto" : ""}`}>{lead}</p> : null}
+      {lead ? <p className={`lead mt-4 ${align === "center" ? "mx-auto" : ""}`}>{lead}</p> : null}
     </div>
   );
 }

@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { Gauge, Ruler } from "lucide-react";
-import { Reveal, SectionHeading, Term } from "@/components/ui-bits";
+import { Reveal, SectionHeading } from "@/components/ui-bits";
 
 const presets = [
   "I told you the lab closes at six.",
@@ -87,9 +87,10 @@ export function SubtitleLab() {
   }[metrics.status];
 
   return (
-    <section id="lab" className="section scroll-mt-24">
-      <div className="wrap">
+    <section id="lab" className="section-fit scroll-mt-24">
+      <div className="wrap flex min-h-0 flex-col justify-center">
         <Reveal>
+          <div className="fit-head">
           <SectionHeading
             eyebrow="Try it · the hidden arithmetic"
             title={
@@ -100,17 +101,16 @@ export function SubtitleLab() {
             }
             lead={
               <>
-                Text length, time on screen and reading speed. Change one and the
-                others move. This is the constraint an LLM ignores when it returns
-                a beautiful sentence that nobody can read in 1.8 seconds.
+                Text length, time on screen and reading speed. Change one and the others move.
               </>
             }
           />
+          </div>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="card mt-12 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface-2)] px-5 py-3">
+          <div className="card mt-4 overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2">
               <span className="mono flex items-center gap-2 text-[0.68rem] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
                 <Gauge size={13} />
                 subtitle lab · live calculation
@@ -120,9 +120,9 @@ export function SubtitleLab() {
               </span>
             </div>
 
-            <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="grid min-h-0 lg:grid-cols-[40fr_60fr]">
               {/* Controls -------------------------------------------- */}
-              <div className="border-b border-[var(--line)] p-5 sm:p-7 lg:border-b-0 lg:border-r">
+              <div className="min-w-0 border-b border-[var(--line)] p-3 lg:border-b-0 lg:border-r">
                 <label
                   htmlFor="lab-text"
                   className="mono block text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]"
@@ -134,7 +134,7 @@ export function SubtitleLab() {
                   value={text}
                   onChange={(event) => setText(event.target.value.slice(0, 120))}
                   rows={2}
-                  className="mt-2 w-full resize-none rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-3 font-serif text-[1rem] leading-relaxed text-[var(--ink)] outline-none focus:border-[var(--accent)]"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 font-serif text-[0.92rem] leading-snug text-[var(--ink)] outline-none focus:border-[var(--accent)]"
                   aria-describedby="lab-text-hint"
                 />
                 <div
@@ -145,7 +145,7 @@ export function SubtitleLab() {
                   <span className="mono">{metrics.chars}/120</span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {presets.map((preset) => (
                     <button
                       key={preset}
@@ -158,7 +158,7 @@ export function SubtitleLab() {
                   ))}
                 </div>
 
-                <div className="mt-7 grid gap-6">
+                <div className="mt-3 grid gap-2.5">
                   <Range
                     id="lab-duration"
                     label="Time on screen"
@@ -191,17 +191,17 @@ export function SubtitleLab() {
                   />
                 </div>
 
-                <div className="mt-6 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-3.5">
-                  <p className="flex items-center gap-2 text-[0.78rem] font-medium text-[var(--heading)]">
-                    <Ruler size={14} className="text-[var(--accent-strong)]" />
+                <div className="mt-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] p-2.5">
+                  <p className="flex items-center gap-2 text-[0.74rem] font-medium text-[var(--heading)]">
+                    <Ruler size={13} className="text-[var(--accent-strong)]" />
                     What fits in {duration.toFixed(2)} s
                   </p>
-                  <p className="mt-1 text-[0.8rem] leading-relaxed text-[var(--muted)]">
+                  <p className="mt-0.5 text-[0.74rem] leading-snug text-[var(--muted)]">
                     At {target} CPS, you can keep about{" "}
                     <strong className="text-[var(--accent-strong)]">
                       {metrics.maxChars} characters
                     </strong>{" "}
-                    — roughly{" "}
+, roughly{" "}
                     {Math.max(1, Math.floor(metrics.maxChars / Math.max(1, cpl)))} line
                     {Math.max(1, Math.floor(metrics.maxChars / Math.max(1, cpl))) === 1
                       ? ""
@@ -212,8 +212,8 @@ export function SubtitleLab() {
               </div>
 
               {/* Preview + results ----------------------------------- */}
-              <div className="p-5 sm:p-7">
-                <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(115deg,#2a1b4f,#4b2f92_55%,#22143f)] p-4 sm:p-5">
+              <div className="min-w-0 p-3">
+                <div className="relative overflow-hidden rounded-xl bg-[linear-gradient(115deg,#2a1b4f,#4b2f92_55%,#22143f)] p-3">
                   <div
                     aria-hidden="true"
                     className="absolute -right-10 -top-8 h-32 w-32 rounded-full bg-[#ffd9a8] opacity-30 blur-2xl"
@@ -227,12 +227,12 @@ export function SubtitleLab() {
                     </span>
                   </div>
                   <p
-                    className="relative mt-8 min-h-[3.6rem] break-words text-center text-[0.98rem] font-medium leading-snug text-white sm:text-[1.06rem]"
+                    className="relative mt-4 min-h-[2.6rem] break-words text-center text-[0.9rem] font-medium leading-snug text-white"
                     style={{ textShadow: "0 2px 10px rgba(0,0,0,0.5)" }}
                   >
                     {text || "…"}
                   </p>
-                  <div className="relative mt-4 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5">
+                  <div className="relative mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-2">
                     <span className="mono text-[0.58rem] text-white/70">
                       ST 12 · {metrics.lines} line{metrics.lines === 1 ? "" : "s"} · longest{" "}
                       {metrics.longest} CPL
@@ -253,7 +253,7 @@ export function SubtitleLab() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2">
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
                   <span className={`badge-status ${statusClass}`}>
                     <span className="h-1.5 w-1.5 rounded-full bg-current" />
                     {metrics.label}
@@ -264,7 +264,7 @@ export function SubtitleLab() {
                   </span>
                 </div>
 
-                <div className="speedbar mt-3" role="img" aria-label="Reading speed scale">
+                <div className="speedbar mt-2" role="img" aria-label="Reading speed scale">
                   <span className="s-ok" style={{ width: "45%" }} />
                   <span className="s-warn" style={{ width: "15%" }} />
                   <span className="s-high" style={{ width: "15%" }} />
@@ -278,20 +278,20 @@ export function SubtitleLab() {
                 </div>
 
                 {metrics.overflowLines || metrics.lineBreach ? (
-                  <p className="mt-4 rounded-lg border border-[color-mix(in_srgb,var(--bad)_25%,transparent)] bg-[var(--bad-soft)] px-3 py-2 text-[0.78rem] text-[var(--bad)]">
+                  <p className="mt-2.5 rounded-lg border border-[color-mix(in_srgb,var(--bad)_25%,transparent)] bg-[var(--bad-soft)] px-3 py-1.5 text-[0.74rem] leading-snug text-[var(--bad)]">
                     {metrics.overflowLines
                       ? "Too much text: more than two full lines. Condense before timing."
                       : "A line exceeds the CPL cap. Break it at a syntactic boundary, not mid-phrase."}
                   </p>
                 ) : (
-                  <p className="mt-4 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[0.78rem] text-[var(--muted)]">
+                  <p className="mt-2.5 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] px-3 py-1.5 text-[0.74rem] leading-snug text-[var(--muted)]">
                     {metrics.fits
-                      ? "This line fits both the time and the line-length rule. Meaning is still your job."
-                      : "Readable, but you have less room than the text needs — condense it."}
+                      ? "This line fits the time and the line-length rule. Meaning is still your job."
+                      : "Readable, but tighter than the text needs. Condense it."}
                   </p>
                 )}
 
-                <div className="mt-6">
+                <div className="mt-2.5">
                   <div className="flex items-baseline justify-between">
                     <p className="mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">
                       Reading speed by duration
@@ -300,7 +300,7 @@ export function SubtitleLab() {
                       {metrics.chars} chars
                     </span>
                   </div>
-                  <div className="mt-2 h-[190px] w-full" aria-hidden="true">
+                  <div className="mt-1 h-[clamp(84px,11.5vh,132px)] w-full" aria-hidden="true">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={data} margin={{ top: 8, right: 6, left: -22, bottom: 0 }}>
                         <defs>
@@ -361,7 +361,7 @@ export function SubtitleLab() {
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
-                  <p className="mt-1 text-center text-[0.7rem] text-[var(--muted)]">
+                  <p className="mt-0.5 text-center text-[0.66rem] leading-snug text-[var(--muted)]">
                     More time on screen means a lower reading speed. Drag the time
                     slider and watch the curve cross the target.
                   </p>
@@ -372,26 +372,23 @@ export function SubtitleLab() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
             {[
               {
-                title: "Why 37–42 CPL?",
+                title: "Why 37-42 CPL?",
                 body: (
                   <>
-                    A line longer than about 42 characters is hard to scan in one
-                    eye movement, and it risks leaving the{" "}
-                    <Term t="Spotting">safe area</Term>. The cap is a convention,
-                    not a law of physics.
+                    Lines over 42 characters are hard to scan in one eye movement
+                    and can leave the safe area. It is a convention.
                   </>
                 ),
               },
               {
-                title: "Why 15–17 CPS?",
+                title: "Why 15-17 CPS?",
                 body: (
                   <>
-                    <Term t="CPS">Characters per second</Term> approximates how
-                    fast viewers read while also watching. Children’s content
-                    often needs a lower target.
+                    Characters per second (CPS) estimates how fast viewers read
+                    while watching. Children’s content needs a lower target.
                   </>
                 ),
               },
@@ -399,18 +396,17 @@ export function SubtitleLab() {
                 title: "What about the words?",
                 body: (
                   <>
-                    Meeting the numbers does not make a good subtitle.{" "}
-                    <Term t="Condensation">Condensation</Term> must keep the
-                    meaning that the scene needs.
+                    Meeting the numbers does not make a good subtitle.
+                    Condensation must keep the meaning the scene needs.
                   </>
                 ),
               },
             ].map((item) => (
-              <div key={item.title} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
-                <h3 className="font-serif text-[0.98rem] text-[var(--heading)]">
+              <div key={item.title} className="rounded-xl border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1">
+                <h3 className="font-serif text-[0.8rem] text-[var(--heading)]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-[0.8rem] leading-relaxed text-[var(--muted)]">
+                <p className="mt-0.5 text-[0.68rem] leading-tight text-[var(--muted)]">
                   {item.body}
                 </p>
               </div>
@@ -444,7 +440,7 @@ function Range({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[0.84rem] font-medium text-[var(--heading)]">
+        <label htmlFor={id} className="text-[0.78rem] font-medium text-[var(--heading)]">
           {label}
         </label>
         <span className="mono rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[0.7rem] text-[var(--accent-strong)]">
@@ -459,7 +455,7 @@ function Range({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--surface-3)] accent-[var(--accent)]"
+        className="mt-1.5 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[var(--surface-3)] accent-[var(--accent)]"
       />
     </div>
   );

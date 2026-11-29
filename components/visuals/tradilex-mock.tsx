@@ -24,7 +24,7 @@ export function TradilexMock() {
             T
           </span>
           <span className="mono text-[0.62rem] text-[var(--muted)]">
-            TRADILEX · class EN–ES 04
+            TRADILEX · class EN-ES 04
           </span>
         </div>
         <span className="mono rounded bg-[var(--ok-soft)] px-1.5 py-0.5 text-[0.46rem] uppercase tracking-[0.1em] text-[var(--ok)]">

@@ -24,7 +24,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Technology in AVT — From Generative AI to Cloud Editors",
+  title: "Technology in AVT: From Generative AI to Cloud Editors",
   description:
     "A visual study guide to Chapter 4 of Bolaños García-Escribano (2025): generative AI, subtitle constraints, cloud editors, and the 2026 industry update.",
   keywords: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Technology in Audiovisual Translation",
     description:
-      "From Generative AI to Cloud Editors — a visual guide to Chapter 4 (pp. 181–212) with a 2026 industry update.",
+      "From Generative AI to Cloud Editors: a visual guide to Chapter 4 (pp. 181-212) with a 2026 industry update.",
     type: "article",
   },
 };

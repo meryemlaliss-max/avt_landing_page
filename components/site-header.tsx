@@ -13,7 +13,7 @@ export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState("start");
+  const [active, setActive] = useState("genai");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export function SiteHeader() {
         <Link
           href="#top"
           className="group flex items-center gap-3"
-          aria-label="Technology in Audiovisual Translation — back to top"
+          aria-label="Technology in Audiovisual Translation, back to top"
         >
           <span
             aria-hidden="true"
@@ -157,7 +157,7 @@ export function SiteHeader() {
                   </Dialog.Close>
                 </div>
                 <Dialog.Description className="mt-1 text-[0.8rem] text-[var(--muted)]">
-                  Eight stops, from first definitions to the 2026 update.
+                  Seven stops, from generative AI to the sources.
                 </Dialog.Description>
                 <nav aria-label="Mobile sections" className="mt-5">
                   <ul className="grid gap-1">

@@ -32,7 +32,7 @@ export function ZooMock() {
 
       <div className="grid gap-px bg-[var(--line)] sm:grid-cols-[1.5fr_1fr]">
         <div className="bg-[var(--surface)] p-2">
-          <div className="relative aspect-[16/7] overflow-hidden rounded-lg bg-[linear-gradient(120deg,#241640,#5a3fa8_58%,#1c1233)]">
+          <div className="relative aspect-[16/5] overflow-hidden rounded-lg bg-[linear-gradient(120deg,#241640,#5a3fa8_58%,#1c1233)]">
             <div
               aria-hidden="true"
               className="absolute left-[18%] top-[26%] h-11 w-11 rounded-full bg-[#ffd7b0] opacity-60"
@@ -104,8 +104,8 @@ export function ZooMock() {
             </button>
           </div>
           <p className="mono mt-1.5 px-1 text-[0.46rem] leading-relaxed text-[var(--muted)]">
-            <span className="text-[#e0578a]">━</span> bilabial p / b / m and
-            labiodental f / v are marked for lip-sync.
+            <span className="text-[#e0578a]">━</span> visible lip sounds are marked
+            for lip-sync.
           </p>
         </div>
 
@@ -136,24 +136,11 @@ export function ZooMock() {
             ))}
           </div>
 
-          <div className="mt-2 rounded-md border border-[var(--line)] bg-[var(--surface-2)] p-1.5">
-            <div className="flex items-center justify-between">
-              <span className="mono text-[0.44rem] uppercase tracking-[0.1em] text-[var(--muted)]">
-                mic level
-              </span>
-              <span className="mono text-[0.44rem] text-[var(--ok)]">room ok</span>
-            </div>
-            <div className="mt-1 flex h-4 items-end gap-[2px]">
-              {[0.2, 0.4, 0.7, 0.95, 0.6, 0.35, 0.5, 0.8, 0.45, 0.25, 0.15, 0.3].map(
-                (value, index) => (
-                  <span
-                    key={index}
-                    className="flex-1 rounded-sm bg-[var(--accent)]"
-                    style={{ height: `${value * 100}%`, opacity: 0.35 + value * 0.5 }}
-                  />
-                ),
-              )}
-            </div>
+          <div className="mt-2 flex items-center justify-between rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-2 py-1.5">
+            <span className="mono text-[0.44rem] uppercase tracking-[0.1em] text-[var(--muted)]">
+              room noise
+            </span>
+            <span className="mono text-[0.44rem] text-[var(--ok)]">ok</span>
           </div>
         </div>
       </div>

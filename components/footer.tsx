@@ -22,7 +22,7 @@ export function Footer() {
               students, based on {chapter.shortSource}.
             </p>
             <p className="mono mt-4 text-[0.58rem] uppercase tracking-[0.14em] text-[var(--muted)]">
-              pp. 181–212 · Routledge, 2025
+              pp. 181-212 · Routledge, 2025
             </p>
           </div>
 
@@ -49,9 +49,8 @@ export function Footer() {
               Note
             </p>
             <p className="mt-3 text-[0.8rem] leading-relaxed text-[var(--muted)]">
-              Definitions here are simplified for newcomers. Screens are
-              illustrative recreations of the interfaces described in the chapter,
-              not official product screenshots.
+              Screens are illustrative recreations of the interfaces described in
+              the chapter, not official product screenshots.
             </p>
             <a href="#top" className="btn btn-outline btn-sm mt-4">
               Back to top

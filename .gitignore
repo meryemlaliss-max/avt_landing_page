@@ -7,4 +7,5 @@ next-env.d.ts
 .DS_Store
 .env*
 !.env.example
-AVT-Landing-Page.zip.cloud-attachments
+AVT-Landing-Page.zip
+.cloud-attachments

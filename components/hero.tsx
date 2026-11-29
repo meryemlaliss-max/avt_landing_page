@@ -45,7 +45,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden pt-[68px]">
-      <div className="wrap grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:pb-24 lg:pt-20">
+      <div className="hero-wrap wrap grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:pb-24 lg:pt-20">
         <div>
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -55,7 +55,7 @@ export function Hero() {
           >
             <span className="chip chip--accent">
               <BookOpen size={12} />
-              Chapter 4 · pp. 181–212
+              Chapter 4 · pp. 181-212
             </span>
             <span className="chip">
               <Clock3 size={12} />
@@ -71,7 +71,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 text-[clamp(2.65rem,6.2vw,4.6rem)] leading-[0.98] tracking-[-0.03em]"
+            className="hero-title mt-6 text-[clamp(2.65rem,6.2vw,4.6rem)] leading-[0.98] tracking-[-0.03em]"
           >
             Technology in
             <br />
@@ -84,7 +84,7 @@ export function Hero() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 font-serif text-[clamp(1.15rem,2.2vw,1.5rem)] italic text-[var(--accent-strong)]"
+            className="hero-sub mt-5 font-serif text-[clamp(1.15rem,2.2vw,1.5rem)] italic text-[var(--accent-strong)]"
           >
             From generative AI to cloud editors
           </motion.p>
@@ -96,19 +96,18 @@ export function Hero() {
             className="lead mt-6"
           >
             A subtitle file is not a paragraph, and an image is not decoration.
-            This guide walks through what happens when machine translation meets
-            the millisecond, the line break and the scene — then follows the
-            technology into the cloud, and into 2026.
+            This guide follows machine translation from the timeline to the
+            cloud, and into 2026.
           </motion.p>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="hero-actions mt-8 flex flex-wrap items-center gap-3"
           >
-            <a href="#start" className="btn btn-primary">
-              Start with AVT basics
+            <a href="#genai" className="btn btn-primary">
+              Start reading
               <ArrowDown size={15} />
             </a>
             <a href="#update" className="btn btn-outline">
@@ -117,9 +116,9 @@ export function Hero() {
             </a>
           </motion.div>
 
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-[var(--line)] pt-5">
+          <div className="hero-stats mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-[var(--line)] pt-5">
             {[
-              ["05", "AVT modalities"],
+              ["09", "min read"],
               ["04", "cloud editors"],
               ["05", "shifts by 2026"],
             ].map(([number, label]) => (
@@ -286,8 +285,7 @@ export function Hero() {
 
           <div className="mt-3 flex items-center justify-between gap-3 px-1">
             <p className="text-[0.72rem] text-[var(--muted)]">
-              A preview, not a finished file. Every element here is a decision a
-              subtitler makes.
+              Every element here is a subtitler’s decision.
             </p>
             <span className="mono shrink-0 text-[0.6rem] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
               fig. 0.1
@@ -297,12 +295,12 @@ export function Hero() {
       </div>
 
       <div className="wrap">
-        <div className="flex items-center justify-between border-t border-[var(--line)] py-5">
+        <div className="hero-bottom flex items-center justify-between border-t border-[var(--line)] py-5">
           <p className="max-w-xl text-[0.78rem] leading-relaxed text-[var(--muted)]">
-            Based on {chapter.shortSource}. Definitions are simplified for
-            newcomers; the chapter remains the authority.
+            Based on {chapter.shortSource}. Simplified for newcomers; the
+            chapter remains the authority.
           </p>
-          <a href="#start" className="scroll-cue shrink-0">
+          <a href="#genai" className="scroll-cue shrink-0">
             <span>scroll</span>
             <ArrowDown size={13} />
           </a>

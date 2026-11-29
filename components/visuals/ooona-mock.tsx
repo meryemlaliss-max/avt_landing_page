@@ -116,7 +116,7 @@ export function OoonaMock() {
                 timeline
               </span>
               <span className="mono text-[0.48rem] text-[var(--muted)]">
-                00:00:40 — 00:00:52
+                00:00:40 to 00:00:52
               </span>
             </div>
             <div className="relative h-[86px] rounded-md border border-[var(--line)] bg-[var(--code-bg)] px-1">

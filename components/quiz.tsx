@@ -25,7 +25,7 @@ export function Quiz() {
     if (!submitted) return;
     resultRef.current?.focus({ preventScroll: true });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (score >= 6 && !reduce) {
+    if (score === quiz.length && !reduce) {
       let cancelled = false;
       import("canvas-confetti").then(({ default: confetti }) => {
         if (cancelled) return;
@@ -52,26 +52,28 @@ export function Quiz() {
   const verdict =
     score === quiz.length
       ? { title: "Chapter-level mastery.", body: "You can explain both the constraint and the fix." }
-      : score >= 6
-        ? { title: "A solid grasp.", body: "Revisit the two you missed, then try the subtitle lab again." }
-        : score >= 4
+      : score >= 2
+        ? { title: "A solid grasp.", body: "Revisit the one you missed, then try the subtitle lab again." }
+        : score >= 1
           ? { title: "The basics are there.", body: "The timing and 2026 pipeline ideas need one more pass." }
-          : { title: "Worth another read.", body: "Start with the experiment in Section 4.3 — it explains the rest." };
+          : { title: "Worth another read.", body: "Start with the experiment in Section 4.3." };
 
   return (
-    <section id="quiz" className="section scroll-mt-24">
-      <div className="wrap">
+    <section id="quiz" className="section-fit scroll-mt-24">
+      <div className="wrap flex min-h-0 flex-col justify-center">
         <Reveal>
-          <SectionHeading
-            eyebrow="Check yourself"
-            title="Eight questions, no grades"
-            lead="Each answer comes with a short explanation. Nothing is sent anywhere: the score lives in this page."
-            align="center"
-          />
+          <div className="fit-head">
+            <SectionHeading
+              eyebrow="Check yourself"
+              title="Three questions, no grades"
+              lead="Each answer comes with a short explanation. Nothing is sent anywhere."
+              align="center"
+            />
+          </div>
         </Reveal>
 
         <Reveal delay={0.06}>
-          <div className="mx-auto mt-8 flex max-w-3xl flex-col gap-3">
+          <div className="mx-auto mt-3.5 flex max-w-5xl flex-col gap-2">
             <div className="flex items-center gap-3">
               <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-3)]">
                 <div
@@ -89,10 +91,10 @@ export function Quiz() {
                 ref={resultRef}
                 tabIndex={-1}
                 role="status"
-                className="card flex flex-col gap-4 border-[color-mix(in_srgb,var(--accent)_35%,transparent)] bg-[linear-gradient(140deg,var(--accent-soft),var(--surface))] p-5 focus:outline-none sm:flex-row sm:items-center sm:justify-between"
+                className="card flex flex-col gap-3 border-[color-mix(in_srgb,var(--accent)_35%,transparent)] bg-[linear-gradient(140deg,var(--accent-soft),var(--surface))] p-3.5 focus:outline-none sm:flex-row sm:items-center sm:justify-between"
               >
-                <div className="flex items-center gap-4">
-                  <span className="relative grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[var(--accent)] bg-[var(--surface)]">
+                <div className="flex items-center gap-3">
+                  <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-[var(--accent)] bg-[var(--surface)]">
                     <span className="font-serif text-[1.35rem] font-semibold text-[var(--heading)]">
                       {score}
                     </span>
@@ -118,10 +120,10 @@ export function Quiz() {
           </div>
         </Reveal>
 
-        <div className="mx-auto mt-6 grid max-w-3xl gap-4">
+        <div className="mx-auto mt-3 grid max-w-5xl gap-3 lg:grid-cols-3">
           {quiz.map((question, questionIndex) => (
             <Reveal key={question.id} delay={Math.min(questionIndex * 0.03, 0.18)}>
-              <fieldset className="card p-5">
+              <fieldset className="card flex h-full flex-col p-3.5">
                 <legend className="sr-only">
                   Question {questionIndex + 1}: {question.question}
                 </legend>
@@ -129,12 +131,12 @@ export function Quiz() {
                   <span className="mono mt-0.5 shrink-0 text-[0.7rem] text-[var(--accent-strong)]">
                     {String(questionIndex + 1).padStart(2, "0")}
                   </span>
-                  <p className="font-serif text-[1.02rem] leading-snug text-[var(--heading)]">
+                  <p className="font-serif text-[0.88rem] leading-snug text-[var(--heading)]">
                     {question.question}
                   </p>
                 </div>
 
-                <div className="mt-4 grid gap-2">
+                <div className="mt-2.5 grid gap-1.5">
                   {question.options.map((option, optionIndex) => {
                     const selected = answers[question.id] === optionIndex;
                     const correct = submitted && optionIndex === question.answer;
@@ -142,7 +144,7 @@ export function Quiz() {
                     return (
                       <label
                         key={option}
-                        className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-2.5 text-[0.88rem] leading-relaxed transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
+                        className={`flex cursor-pointer items-start gap-2 rounded-lg border px-2.5 py-1.5 text-[0.78rem] leading-snug transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--accent)] ${
                           correct
                             ? "border-[color-mix(in_srgb,var(--ok)_50%,transparent)] bg-[var(--ok-soft)] text-[var(--ink)]"
                             : wrong
@@ -167,7 +169,7 @@ export function Quiz() {
                           className="sr-only"
                         />
                         <span
-                          className={`mono mt-[0.1rem] grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[0.6rem] ${
+                          className={`mono mt-[0.08rem] grid h-4 w-4 shrink-0 place-items-center rounded-full border text-[0.52rem] ${
                             correct
                               ? "border-[var(--ok)] bg-[var(--ok)] text-white"
                               : wrong
@@ -194,7 +196,7 @@ export function Quiz() {
 
                 {submitted ? (
                   <p
-                    className={`mt-3 rounded-lg border px-3 py-2 text-[0.82rem] leading-relaxed ${
+                    className={`mt-auto rounded-lg border px-2.5 py-1.5 text-[0.74rem] leading-snug ${
                       answers[question.id] === question.answer
                         ? "border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)]"
                         : "border-[color-mix(in_srgb,var(--warn)_28%,transparent)] bg-[var(--warn-soft)] text-[var(--warn)]"
@@ -212,18 +214,18 @@ export function Quiz() {
         </div>
 
         <Reveal delay={0.05}>
-          <div className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-between gap-4">
+          <div className="mx-auto mt-3 flex max-w-5xl flex-wrap items-center justify-between gap-3">
             <p className="text-[0.8rem] text-[var(--muted)]">
               {submitted
                 ? "Explanations stay visible under each question."
                 : answeredCount === quiz.length
-                  ? "All answered — reveal the explanations."
+                  ? "All answered. Reveal the explanations."
                   : `Answer ${quiz.length - answeredCount} more to unlock the result.`}
             </p>
             {submitted ? (
               <span className="chip chip--accent">
                 <Sparkles size={11} />
-                {score >= 6 ? "confetti earned" : "review and retry"}
+                                    {score === quiz.length ? "confetti earned" : "review and retry"}
               </span>
             ) : (
               <button
