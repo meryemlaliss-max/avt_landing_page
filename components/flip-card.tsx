@@ -36,7 +36,7 @@ export function FlipCard({
   }, [flipped, onToggle]);
 
   const face =
-    "absolute inset-0 flex flex-col overflow-hidden transition-shadow duration-300 group-hover:shadow-[var(--shadow-lift)] group-focus-visible:shadow-[var(--shadow-lift)]";
+    "absolute inset-0 flex flex-col overflow-hidden rounded-[2px] transition-shadow duration-300 group-hover:shadow-[var(--shadow-lift)] group-focus-visible:shadow-[var(--shadow-lift)]";
 
   return (
     <motion.button
@@ -44,7 +44,7 @@ export function FlipCard({
       onClick={onToggle}
       aria-pressed={flipped}
       aria-label={ariaLabel}
-      className={`group relative block w-full rounded-[var(--radius)] text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] ${className}`}
+      className={`group relative block w-full rounded-[2px] text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--nf-page)] ${className}`}
       style={{ perspective: 1200 }}
       whileHover={reduce ? undefined : { y: -4 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
@@ -73,8 +73,8 @@ export function FlipCard({
             transform: reduce ? undefined : "rotateY(180deg)",
             backfaceVisibility: reduce ? undefined : "hidden",
             background:
-              "linear-gradient(150deg, #b9a2f0 0%, #8d6ee6 45%, #6a45c9 100%)",
-            borderColor: "rgba(255, 255, 255, 0.28)",
+              "linear-gradient(155deg, #5e4c80 0%, #352d45 52%, #17141d 100%)",
+            borderColor: "rgba(255, 255, 255, 0.22)",
           }}
           animate={{ opacity: reduce ? (flipped ? 1 : 0) : 1 }}
           transition={{ duration: reduce ? 0.18 : 0, ease: "easeOut" }}

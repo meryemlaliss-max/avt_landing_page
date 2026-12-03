@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { takeawayCards } from "@/content/takeaways";
 import { ExpandableCard } from "@/components/expandable-card";
-import { Reveal } from "@/components/ui-bits";
+import { InkReveal } from "@/components/ink/bits";
 
 export function Takeaways() {
   const [openCard, setOpenCard] = useState<string | null>(null);
@@ -19,32 +19,32 @@ export function Takeaways() {
   }, [openCard]);
 
   return (
-    <section id="takeaways" className="section-fit scroll-mt-24">
-      <div className="wrap flex min-h-0 flex-col justify-center">
-        <Reveal>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[clamp(1.7rem,3vw,2.4rem)]">
-              Five takeaways
-            </h2>
-            <p className="eyebrow">
-              <Sparkles size={12} aria-hidden="true" />
+    <section id="takeaways" className="ink-sec ink-pad">
+      <InkReveal>
+        <div className="ink-head sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3">
+            <span className="ink-tag">
+              <Sparkles size={11} className="mr-1.5 inline-block" aria-hidden="true" />
               if you remember nothing else
-            </p>
+            </span>
+            <h2 className="ink-h2">Five takeaways</h2>
           </div>
-        </Reveal>
-        <div className="mt-4 grid items-start gap-2.5 sm:grid-cols-2 lg:min-h-[336px] lg:grid-cols-5">
-          {takeawayCards.map((card, index) => (
-            <Reveal key={card.n} delay={index * 0.03}>
-              <ExpandableCard
-                card={card}
-                open={openCard === card.n}
-                onToggle={() =>
-                  setOpenCard((current) => (current === card.n ? null : card.n))
-                }
-              />
-            </Reveal>
-          ))}
+          <span className="ink-mono mb-1 text-[9px] uppercase tracking-[0.12em] text-[var(--nf-faint)]">
+            click a card
+          </span>
         </div>
+      </InkReveal>
+
+      <div className="grid items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        {takeawayCards.map((card, index) => (
+          <InkReveal key={card.n} delay={index * 0.03}>
+            <ExpandableCard
+              card={card}
+              open={openCard === card.n}
+              onToggle={() => setOpenCard((current) => (current === card.n ? null : card.n))}
+            />
+          </InkReveal>
+        ))}
       </div>
     </section>
   );

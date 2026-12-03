@@ -2,43 +2,42 @@
 
 import * as Tabs from "@radix-ui/react-tabs";
 import { Check, Sparkles, X } from "lucide-react";
-import { experiment, llmLimits } from "@/content/chapter";
-import { Reveal, SectionHeading } from "@/components/ui-bits";
+import { experiment } from "@/content/chapter";
+import { InkReveal, SectionHead } from "@/components/ink/bits";
 
 export function LlmSection() {
   return (
-    <section id="genai" className="section-fit scroll-mt-24">
-      <div className="wrap flex min-h-0 flex-col justify-center">
-        <Reveal>
-          <div className="fit-head">
-            <SectionHeading
-              eyebrow="Section 4.3 · generative AI"
-              title={
-                <>
-                  It can translate the words.
-                  <br className="hidden sm:block" /> The file is another matter.
-                </>
-              }
-              lead="A language model predicts text. A subtitle file also carries timecodes and line breaks."
-            />
-          </div>
-        </Reveal>
+    <section id="genai" className="ink-sec ink-pad">
+      <InkReveal>
+        <SectionHead
+          tag="Section 4.3 · generative AI"
+          title={
+            <>
+              <span>It can translate the words.</span>
+              <span>
+                The file is <span className="ink-serif">another matter.</span>
+              </span>
+            </>
+          }
+          sub="A language model predicts text. A subtitle file also carries timecodes and line breaks."
+        />
+      </InkReveal>
 
-        <div className="mt-4 grid min-h-0 gap-4 lg:grid-cols-[40fr_60fr]">
-          {/* Left: the instruction, the file, the limits ------------- */}
-          <div className="flex min-h-0 min-w-0 flex-col gap-2">
-            <div className="card min-w-0 p-3">
-              <p className="mono text-[0.58rem] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-                01 · the instruction
-              </p>
-              <p className="mt-1 rounded-lg border border-dashed border-[var(--line-strong)] bg-[var(--surface-2)] px-2.5 py-1.5 font-serif text-[0.78rem] italic leading-snug text-[var(--heading)]">
-                “{experiment.prompt}”
-              </p>
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+        <InkReveal>
+          <div className="ink-card h-full">
+            <div className="ink-card-head">
+              <span className="ink-label">01 · the instruction</span>
+              <span className="ink-mono text-[10px] text-[var(--nf-faint)]">en → es</span>
+            </div>
 
-              <p className="mono mt-2.5 text-[0.58rem] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-                02 · the English template
-              </p>
-              <div className="codeblock codeblock--dense mt-1">
+            <p className="ink-quote font-serif text-[13px] italic text-[var(--nf-soft)]">
+              “{experiment.prompt}”
+            </p>
+
+            <div>
+              <p className="ink-label mb-2">02 · the English template</p>
+              <div className="codeblock codeblock--dense">
                 {experiment.sourceFile.split("\n").map((line, index) => {
                   const isTime = line.includes("-->");
                   return (
@@ -48,116 +47,81 @@ export function LlmSection() {
                   );
                 })}
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className="mono text-[0.58rem] text-[var(--muted)]">
-                  {experiment.sourceLanguage}
-                </span>
-                <span className="text-[0.68rem] leading-snug text-[var(--warn)]">
-                  Same prompt every time. Only the file treatment changed.
-                </span>
-              </div>
             </div>
 
-            <div className="min-w-0">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="eyebrow">Why the draft fails</p>
-                <span className="mono text-[0.55rem] uppercase tracking-[0.12em] text-[var(--muted)]">
-                  four limits
-                </span>
-              </div>
-              <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
-                {llmLimits.map((limit, index) => (
-                  <Reveal key={limit.n} delay={index * 0.04}>
-                    <article className="card card--flat h-full px-2.5 py-2">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="mono text-[0.55rem] tracking-[0.12em] text-[var(--accent-strong)]">
-                          {limit.n}
-                        </span>
-                        <h4 className="font-serif text-[0.82rem] leading-snug text-[var(--heading)]">
-                          {limit.title}
-                        </h4>
-                      </div>
-                      <p className="mt-0.5 text-[0.68rem] leading-tight text-[var(--muted)]">
-                        {limit.body}
-                      </p>
-                    </article>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Right: what came back ---------------------------------- */}
-          <div className="card flex min-h-0 min-w-0 flex-col overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-3.5 py-2">
-              <span className="mono text-[0.62rem] text-[var(--muted)]">
-                experiment_01 · en → es
+            <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--nf-line)] pt-3">
+              <span className="ink-mono text-[10px] text-[var(--nf-muted)]">
+                {experiment.sourceLanguage}
               </span>
-              <span className="mono text-[0.55rem] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
+              <span className="text-[11px] leading-snug text-[var(--nf-muted)]">
+                Same prompt every time. Only the file treatment changed.
+              </span>
+            </div>
+          </div>
+        </InkReveal>
+
+        <InkReveal delay={0.08}>
+          <div className="ink-card h-full">
+            <div className="ink-card-head">
+              <span className="ink-label">03 · what came back</span>
+              <span className="ink-mono text-[10px] uppercase tracking-[0.12em] text-[var(--nf-faint)]">
                 Table 4.3, summarised
               </span>
             </div>
 
-            <div className="min-w-0 p-3.5">
-              <p className="mono text-[0.58rem] uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-                03 · what came back
-              </p>
-
-              <Tabs.Root defaultValue="gpt" className="mt-1.5">
-                <Tabs.List
-                  aria-label="Model outputs"
-                  className="flex flex-wrap gap-1 rounded-full border border-[var(--line)] bg-[var(--surface-2)] p-1"
-                >
-                  {experiment.tools.map((tool) => (
-                    <Tabs.Trigger
-                      key={tool.id}
-                      value={tool.id}
-                      className="flex-1 whitespace-nowrap rounded-full px-3 py-1 text-[0.72rem] font-medium text-[var(--muted)] transition-colors hover:text-[var(--heading)] data-[state=active]:bg-[var(--surface)] data-[state=active]:text-[var(--heading)] data-[state=active]:shadow-[var(--shadow-soft)]"
-                    >
-                      {tool.name}
-                    </Tabs.Trigger>
-                  ))}
-                </Tabs.List>
-
+            <Tabs.Root defaultValue="gpt">
+              <Tabs.List
+                aria-label="Model outputs"
+                className="ink-seg mb-4"
+              >
                 {experiment.tools.map((tool) => (
+                  <Tabs.Trigger key={tool.id} value={tool.id} className="ink-seg-btn">
+                    {tool.name}
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+
+              {experiment.tools.map((tool) => {
+                const preserved = tool.verdict === "Preserved";
+                return (
                   <Tabs.Content
                     key={tool.id}
                     value={tool.id}
-                    className="mt-2.5 focus-visible:outline-none"
+                    className="mt-0 focus-visible:outline-none"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`badge-status ${
-                          tool.verdict === "Preserved" ? "status-ok" : "status-bad"
-                        }`}
+                        className="ink-mono inline-flex items-center gap-1.5 border px-2 py-1 text-[9.5px] uppercase tracking-[0.08em]"
+                        style={{
+                          color: preserved ? "var(--nf-good)" : "#b3264a",
+                          borderColor: preserved
+                            ? "color-mix(in srgb, var(--nf-good) 40%, transparent)"
+                            : "color-mix(in srgb, #b3264a 40%, transparent)",
+                          background: preserved
+                            ? "color-mix(in srgb, var(--nf-good) 7%, transparent)"
+                            : "color-mix(in srgb, #b3264a 6%, transparent)",
+                        }}
                       >
-                        {tool.verdict === "Preserved" ? (
-                          <Check size={12} />
-                        ) : (
-                          <X size={12} />
-                        )}
-                        {tool.verdict === "Preserved"
-                          ? "Timecodes kept"
-                          : "Timecodes lost"}
+                        {preserved ? <Check size={11} /> : <X size={11} />}
+                        {preserved ? "Timecodes kept" : "Timecodes lost"}
                       </span>
-                      <span className="mono text-[0.6rem] text-[var(--muted)]">
+                      <span className="ink-mono text-[10px] text-[var(--nf-faint)]">
                         {tool.date}
                       </span>
                     </div>
 
-                    <p className="mt-1.5 text-[0.8rem] leading-snug text-[var(--ink)]">
+                    <p className="mt-3 text-[13px] leading-snug text-[var(--nf-ink)]">
                       {tool.summary}
                     </p>
 
-                    <ul className="mt-1.5 grid gap-1">
+                    <ul className="mt-2 grid gap-1.5">
                       {tool.notes.map((note) => (
                         <li
                           key={note}
-                          className="flex gap-2 text-[0.72rem] leading-snug text-[var(--muted)]"
+                          className="flex gap-2 text-[11.5px] leading-snug text-[var(--nf-muted)]"
                         >
                           <span
-                            className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"
+                            className="mt-[0.4rem] h-1 w-1 shrink-0 rounded-full bg-[var(--nf-accent)]"
                             aria-hidden="true"
                           />
                           {note}
@@ -165,8 +129,8 @@ export function LlmSection() {
                       ))}
                     </ul>
 
-                    <div className="relative mt-2.5">
-                      <span className="mono absolute right-2 top-1 z-10 rounded bg-[var(--surface)] px-1.5 py-0.5 text-[0.52rem] uppercase tracking-[0.12em] text-[var(--muted)]">
+                    <div className="relative mt-3">
+                      <span className="ink-mono absolute right-2 top-1.5 z-10 bg-[var(--nf-card)] px-1.5 py-0.5 text-[8.5px] uppercase tracking-[0.12em] text-[var(--nf-faint)]">
                         output
                       </span>
                       <pre className="codeblock codeblock--dense whitespace-pre-wrap break-words">
@@ -174,20 +138,20 @@ export function LlmSection() {
                       </pre>
                     </div>
                   </Tabs.Content>
-                ))}
-              </Tabs.Root>
-            </div>
+                );
+              })}
+            </Tabs.Root>
 
-            <p className="mt-auto flex items-start gap-2 border-t border-[var(--line)] bg-[linear-gradient(120deg,var(--accent-soft),var(--surface)_85%)] px-3.5 py-2 text-[0.78rem] leading-snug text-[var(--heading)]">
+            <p className="mt-auto flex items-start gap-2 border-t border-[var(--nf-line)] pt-3 text-[12.5px] leading-snug text-[var(--nf-ink)]">
               <Sparkles
                 size={13}
-                className="mt-0.5 shrink-0 text-[var(--accent-strong)]"
+                className="mt-0.5 shrink-0 text-[var(--nf-accent)]"
                 aria-hidden="true"
               />
               {experiment.callout}
             </p>
           </div>
-        </div>
+        </InkReveal>
       </div>
     </section>
   );

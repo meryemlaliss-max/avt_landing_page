@@ -1,11 +1,8 @@
 "use client";
 
 import { useId } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import type { TakeawayCard } from "@/content/takeaways";
-
-const EASE_OUT = "easeOut" as const;
 
 export function ExpandableCard({
   card,
@@ -16,98 +13,54 @@ export function ExpandableCard({
   open: boolean;
   onToggle: () => void;
 }) {
-  const reduce = useReducedMotion();
   const panelId = useId();
 
-  const panelMotion = reduce
-    ? {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        exit: { opacity: 0 },
-        transition: { duration: 0.2, ease: EASE_OUT },
-      }
-    : {
-        initial: { height: 0, opacity: 0 },
-        animate: { height: "auto", opacity: 1 },
-        exit: { height: 0, opacity: 0 },
-        transition: { duration: 0.45, ease: EASE_OUT },
-      };
-
-  const stagger = (delay: number) =>
-    reduce
-      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.2, delay: 0 } }
-      : {
-          initial: { opacity: 0, y: 8 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.3, ease: EASE_OUT, delay },
-        };
-
   return (
-    <motion.div
-      layout={!reduce}
-      transition={{ duration: reduce ? 0 : 0.45, ease: EASE_OUT }}
-      whileHover={reduce ? undefined : { y: -3 }}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border transition-colors duration-300 ${
-        open
-          ? "border-[var(--line-strong)] bg-[var(--surface-2)]"
-          : "border-[var(--line)] bg-[var(--surface)]"
-      } hover:shadow-[var(--shadow-lift)]`}
+    <div
+      className={`ink-card h-full !gap-0 !p-0 transition-colors duration-300 ${
+        open ? "border-[var(--nf-ink)]" : ""
+      }`}
     >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="flex w-full flex-col px-3.5 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
+        className="flex w-full flex-col items-stretch p-3.5 text-left focus-visible:outline-none"
       >
-        <span className="mono text-[0.58rem] text-[var(--accent-strong)]">
-          {card.n}
+        <span className="flex items-center justify-between">
+          <span className="ink-mono text-[9px] tracking-[0.1em] text-[var(--nf-accent)]">
+            {card.n}
+          </span>
+          <span
+            className={`grid h-6 w-6 place-items-center border transition-all duration-300 ${
+              open
+                ? "rotate-45 border-[var(--nf-inv)] bg-[var(--nf-inv)] text-[var(--nf-inv-ink)]"
+                : "border-[var(--nf-line-strong)] text-[var(--nf-muted)]"
+            }`}
+            aria-hidden="true"
+          >
+            <Plus size={12} />
+          </span>
         </span>
-        <span className="mt-2 block text-[0.92rem] leading-snug text-[var(--heading)]">
+        <span className="mt-3 block font-serif text-[15px] leading-snug text-[var(--nf-ink)]">
           {card.title}
         </span>
-        <span className="mt-3 flex justify-end">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)] transition-colors duration-200 group-hover:bg-[var(--accent)] group-hover:text-white">
-            <motion.span
-              className="flex"
-              animate={{ rotate: open ? 45 : 0 }}
-              transition={{ duration: reduce ? 0 : 0.3, ease: EASE_OUT }}
-            >
-              <Plus
-                size={14}
-                role="img"
-                aria-label={open ? "Hide explanation" : "Show explanation"}
-              />
-            </motion.span>
-          </span>
+        <span className="ink-mono mt-3 block text-[8.5px] uppercase tracking-[0.1em] text-[var(--nf-faint)]">
+          {open ? "Hide explanation" : "Show explanation"}
         </span>
       </button>
 
-      <div id={panelId} className="overflow-hidden">
-        <AnimatePresence initial={false}>
-          {open ? (
-            <motion.div key="panel" {...panelMotion}>
-              <motion.div
-                {...stagger(0)}
-                className="mx-3.5 h-px bg-[var(--line-strong)]"
-              />
-              <motion.p
-                {...stagger(0.06)}
-                className="px-3.5 pt-2.5 text-[0.72rem] leading-[1.45] text-[var(--muted)]"
-              >
-                {card.explanation}
-              </motion.p>
-              <motion.span
-                {...stagger(0.12)}
-                className="mono mx-3.5 mt-2 inline-flex rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-0.5 text-[0.55rem] uppercase tracking-[0.08em] text-[var(--accent-strong)]"
-              >
-                {card.reference}
-              </motion.span>
-              <div className="h-3.5" />
-            </motion.div>
-          ) : null}
-        </AnimatePresence>
+      <div id={panelId} className="ink-acc-panel px-3.5" data-open={open} role="region">
+        <div>
+          <p className="!px-0 !pb-3 !pt-0 text-[11.5px] leading-[1.5] text-[var(--nf-muted)]">
+            {card.explanation}
+          </p>
+          <p className="ink-mono mb-3 inline-block border border-[var(--nf-line)] bg-[var(--nf-paper)] px-1.5 py-0.5 text-[8.5px] uppercase tracking-[0.06em] text-[var(--nf-faint)]">
+            {card.reference}
+          </p>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

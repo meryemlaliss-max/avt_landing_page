@@ -8,20 +8,26 @@ import { Takeaways } from "@/components/takeaways";
 import { Quiz } from "@/components/quiz";
 import { Reference } from "@/components/reference";
 import { Footer } from "@/components/footer";
+import { SiteHeader } from "@/components/site-header";
 
 export default function Home() {
   return (
-    <>
-      <Hero />
-      <LlmSection />
-      <LimitsSection />
-      <EditorsSection />
-      <UpdateSection />
-      <QualitySection />
-      <Takeaways />
-      <Quiz />
-      <Reference />
-      <Footer />
-    </>
+    <div className="ink">
+      <div className="ink-shell">
+        <SiteHeader />
+        <main id="main" className="ink-main">
+          <Hero />
+          <LlmSection />
+          <LimitsSection />
+          <EditorsSection />
+          <UpdateSection />
+          <QualitySection />
+          <Takeaways />
+          <Quiz />
+          <Reference />
+        </main>
+        <Footer />
+      </div>
+    </div>
   );
 }

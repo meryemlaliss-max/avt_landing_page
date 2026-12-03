@@ -8,7 +8,7 @@ import { OoonaMock } from "@/components/visuals/ooona-mock";
 import { ZooMock } from "@/components/visuals/zoo-mock";
 import { StellarMock } from "@/components/visuals/stellar-mock";
 import { TradilexMock } from "@/components/visuals/tradilex-mock";
-import { Reveal, SectionHeading } from "@/components/ui-bits";
+import { InkReveal, SectionHead } from "@/components/ink/bits";
 
 const icons = {
   ooona: Captions,
@@ -31,10 +31,7 @@ const figures: Record<string, string> = {
   tradilex: "4.4",
 };
 
-/*
- * Scales a mockup down to the space available on a laptop screen instead of
- * clipping it. Below 1024px the mockup keeps its natural size and scrolls.
- */
+/* Scales a mockup down to the space available instead of clipping it. */
 function MockStage({ children }: { children: React.ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
@@ -63,10 +60,10 @@ function MockStage({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={stageRef} className="mock-stage">
+    <div ref={stageRef} className="ink-mock-stage">
       <div
         ref={innerRef}
-        className="mock-inner"
+        className="ink-mock-inner"
         style={{ transform: `translateY(-50%) scale(${scale})` }}
       >
         {children}
@@ -77,115 +74,117 @@ function MockStage({ children }: { children: React.ReactNode }) {
 
 export function EditorsSection() {
   return (
-    <section id="editors" className="section-fit scroll-mt-24">
-      <div className="wrap flex min-h-0 flex-col justify-center">
-        <Reveal>
-          <div className="fit-head">
-            <SectionHeading
-              eyebrow="Section 4.4 · pp. 184-209"
-              title="Inside the cloud editor, the timeline is the argument"
-              lead="Four browser environments, four AVT modalities. Text on the left, the interface on the right."
-            />
-          </div>
-        </Reveal>
+    <section id="editors" className="ink-sec ink-pad">
+      <InkReveal>
+        <SectionHead
+          tag="Section 4.4 · pp. 184-209"
+          title={
+            <>
+              <span>Inside the cloud editor,</span>
+              <span>
+                the <span className="ink-serif">timeline</span> is the argument
+              </span>
+            </>
+          }
+          sub="Four browser environments, four AVT modalities. Text on the left, the interface on the right."
+        />
+      </InkReveal>
 
-        <Reveal delay={0.05}>
-          <Tabs.Root defaultValue="ooona" className="mt-5 flex min-h-0 flex-col">
-            <Tabs.List
-              aria-label="Cloud editors"
-              className="grid shrink-0 grid-cols-2 gap-2 lg:grid-cols-4"
-            >
-              {editors.map((editor) => {
-                const Icon = icons[editor.id as keyof typeof icons];
-                return (
-                  <Tabs.Trigger
-                    key={editor.id}
-                    value={editor.id}
-                    className="group flex items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-left transition-colors hover:border-[var(--line-strong)] data-[state=active]:border-[var(--accent)] data-[state=active]:bg-[var(--accent-soft)]"
-                  >
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted)] group-data-[state=active]:border-transparent group-data-[state=active]:bg-[var(--accent)] group-data-[state=active]:text-white">
-                      <Icon size={14} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-serif text-[0.92rem] font-medium text-[var(--heading)]">
-                        {editor.name}
-                      </span>
-                      <span className="block truncate text-[0.62rem] uppercase tracking-[0.06em] text-[var(--muted)]">
-                        {editor.modality}
-                      </span>
-                    </span>
-                  </Tabs.Trigger>
-                );
-              })}
-            </Tabs.List>
-
+      <InkReveal delay={0.05}>
+        <Tabs.Root defaultValue="ooona">
+          <Tabs.List aria-label="Cloud editors" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             {editors.map((editor) => {
-              const Mock = mocks[editor.id as keyof typeof mocks];
+              const Icon = icons[editor.id as keyof typeof icons];
               return (
-                <Tabs.Content
+                <Tabs.Trigger
                   key={editor.id}
                   value={editor.id}
-                  className="mt-4 min-h-0 flex-1 focus-visible:outline-none"
+                  className="group flex items-center gap-2.5 border border-[var(--nf-line)] bg-[var(--nf-paper)] px-3 py-2.5 text-left transition-colors hover:border-[var(--nf-line-strong)] data-[state=active]:border-[var(--nf-ink)] data-[state=active]:bg-[var(--nf-card)]"
                 >
-                  <div className="grid min-h-0 gap-5 lg:grid-cols-[38fr_62fr] lg:items-center">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--accent-strong)]">
-                          {editor.pages}
-                        </span>
-                        <span className="h-px flex-1 bg-[var(--line)]" />
-                        <span className="chip">{editor.badge}</span>
-                      </div>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-[var(--nf-line)] bg-[var(--nf-card)] text-[var(--nf-muted)] group-data-[state=active]:border-[var(--nf-inv)] group-data-[state=active]:bg-[var(--nf-inv)] group-data-[state=active]:text-[var(--nf-inv-ink)]">
+                    <Icon size={13} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-semibold text-[var(--nf-ink)]">
+                      {editor.name}
+                    </span>
+                    <span className="ink-mono block truncate text-[8.5px] uppercase tracking-[0.1em] text-[var(--nf-muted)]">
+                      {editor.modality}
+                    </span>
+                  </span>
+                </Tabs.Trigger>
+              );
+            })}
+          </Tabs.List>
 
-                      <h3 className="mt-2 font-serif text-[clamp(1.25rem,2vw,1.65rem)] leading-tight text-[var(--heading)]">
-                        {editor.tagline}
-                      </h3>
-                      <p className="mono mt-1 text-[0.64rem] uppercase tracking-[0.08em] text-[var(--muted)]">
-                        {editor.maker}
-                      </p>
-                      <p className="mt-2 text-[0.86rem] leading-relaxed text-[var(--muted)]">
-                        {editor.intro}
-                      </p>
-
-                      <ul className="mt-3 grid gap-1.5">
-                        {editor.features.map((feature) => (
-                          <li
-                            key={feature}
-                            className="flex gap-2 text-[0.83rem] leading-relaxed text-[var(--ink)]"
-                          >
-                            <Check
-                              size={13}
-                              className="mt-1 shrink-0 text-[var(--accent-strong)]"
-                              aria-hidden="true"
-                            />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <p className="mt-3 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] px-3 py-2 text-[0.8rem] leading-relaxed text-[var(--muted)]">
-                        <span className="mono mr-1.5 text-[0.58rem] uppercase tracking-[0.1em] text-[var(--accent-strong)]">
-                          Teaching
-                        </span>
-                        {editor.teaching}
-                      </p>
+          {editors.map((editor) => {
+            const Mock = mocks[editor.id as keyof typeof mocks];
+            return (
+              <Tabs.Content
+                key={editor.id}
+                value={editor.id}
+                className="mt-4 focus-visible:outline-none"
+              >
+                <div className="grid gap-5 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-center">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="ink-mono text-[9.5px] uppercase tracking-[0.12em] text-[var(--nf-muted)]">
+                        {editor.pages}
+                      </span>
+                      <span className="h-px flex-1 bg-[var(--nf-line)]" />
+                      <span className="ink-chip">{editor.badge}</span>
                     </div>
 
-                    <div className="mock-fit min-w-0">
+                    <h3 className="ink-h2 mt-3 !text-[clamp(20px,2.2vw,28px)]">
+                      {editor.tagline}
+                    </h3>
+                    <p className="ink-mono mt-1.5 text-[9.5px] uppercase tracking-[0.08em] text-[var(--nf-faint)]">
+                      {editor.maker}
+                    </p>
+                    <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--nf-muted)]">
+                      {editor.intro}
+                    </p>
+
+                    <ul className="mt-3 grid gap-1.5 border-t border-[var(--nf-line)] pt-3">
+                      {editor.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex gap-2 text-[12px] leading-snug text-[var(--nf-soft)]"
+                        >
+                          <Check
+                            size={12}
+                            className="mt-0.5 shrink-0 text-[var(--nf-accent)]"
+                            aria-hidden="true"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p className="mt-3 border border-[var(--nf-line)] bg-[var(--nf-card)] px-3 py-2 text-[11.5px] leading-snug text-[var(--nf-muted)]">
+                      <span className="ink-mono mr-1.5 text-[8.5px] uppercase tracking-[0.1em] text-[var(--nf-accent)]">
+                        Teaching
+                      </span>
+                      {editor.teaching}
+                    </p>
+                  </div>
+
+                  <div className="min-w-0">
+                    <div className="ink-mock ink-card !p-3">
                       <MockStage>
                         <Mock />
                       </MockStage>
-                      <p className="mono shrink-0 pt-1 text-[0.55rem] uppercase tracking-[0.14em] text-[var(--muted)]">
-                        fig. {figures[editor.id]} · {editor.modality.toLowerCase()} workspace
-                      </p>
                     </div>
+                    <p className="ink-mono pt-1.5 text-[9px] uppercase tracking-[0.12em] text-[var(--nf-faint)]">
+                      fig. {figures[editor.id]} · {editor.modality.toLowerCase()} workspace
+                    </p>
                   </div>
-                </Tabs.Content>
-              );
-            })}
-          </Tabs.Root>
-        </Reveal>
-      </div>
+                </div>
+              </Tabs.Content>
+            );
+          })}
+        </Tabs.Root>
+      </InkReveal>
     </section>
   );
 }

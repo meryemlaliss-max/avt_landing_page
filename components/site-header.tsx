@@ -1,199 +1,156 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { navItems } from "@/content/chapter";
 import { useTheme } from "@/components/providers";
+import { Brackets } from "@/components/ink/bits";
 
-const primaryNav = navItems.filter((item) => item.id !== "reference");
+function Mark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+      <rect x="1" y="3" width="18" height="2.4" />
+      <rect x="1" y="8.8" width="14" height="2.4" />
+      <rect x="1" y="14.6" width="9" height="2.4" />
+    </svg>
+  );
+}
 
 export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState("genai");
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-      setScrolled(window.scrollY > 12);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const linksRef = useRef<HTMLDivElement | null>(null);
+  const [caret, setCaret] = useState({ x: 0, on: false });
 
   useEffect(() => {
     const ids = navItems.map((item) => item.id);
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((node): node is HTMLElement => Boolean(node));
+    if (!sections.length || typeof IntersectionObserver !== "function") return;
 
-    const observer = new IntersectionObserver(
+    const io = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible) setActive(visible.target.id);
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.01, 0.15, 0.4] },
+      { rootMargin: "-32% 0px -58% 0px", threshold: [0.01, 0.2, 0.5] },
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    sections.forEach((section) => io.observe(section));
+    return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    const box = linksRef.current;
+    if (!box) return;
+    const place = () => {
+      const el = box.querySelector('[aria-current="true"]') as HTMLElement | null;
+      setCaret(
+        el ? { x: el.offsetLeft + el.offsetWidth / 2 - 5, on: true } : { x: 0, on: false },
+      );
+    };
+    place();
+    if (typeof ResizeObserver !== "function") return;
+    const ro = new ResizeObserver(place);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [active]);
+
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--page)_82%,transparent)] backdrop-blur-xl"
-          : "border-b border-transparent"
-      }`}
-    >
-      <div className="wrap flex h-[68px] items-center justify-between gap-4">
-        <Link
-          href="#top"
-          className="group flex items-center gap-3"
-          aria-label="Technology in Audiovisual Translation, back to top"
-        >
-          <span
-            aria-hidden="true"
-            className="relative grid h-9 w-9 place-items-center rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] shadow-[var(--shadow-soft)]"
-          >
-            <span className="flex flex-col gap-[3px]">
-              <span className="block h-[3px] w-4 rounded-full bg-[var(--accent)]" />
-              <span className="block h-[3px] w-5 rounded-full bg-[var(--accent-strong)]" />
-              <span className="block h-[3px] w-3 rounded-full bg-[var(--lavender-300)]" />
+    <header className="ink-nav">
+      <div className="ink-frame">
+        <Brackets />
+        <nav className="ink-navbar" aria-label="Chapter sections">
+          <a className="ink-brand" href="#top" aria-label="Technology in audiovisual translation, back to top">
+            <span className="ink-brand-mark">
+              <Mark />
             </span>
-          </span>
-          <span className="leading-tight">
-            <span className="block whitespace-nowrap font-serif text-[0.86rem] font-semibold text-[var(--heading)] sm:text-[0.98rem]">
-              Technology in AVT
+            <span>
+              <span className="ink-brand-name">Technology in AVT</span>
+              <span className="ink-brand-sub">Chapter 4 · study guide</span>
             </span>
-            <span className="mono hidden text-[0.58rem] uppercase tracking-[0.16em] text-[var(--muted)] sm:block">
-              Chapter 4 · study guide
-            </span>
-          </span>
-        </Link>
+          </a>
 
-        <nav aria-label="Sections" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {primaryNav.map((item) => {
-              const isActive = active === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`relative block rounded-full px-3 py-2 text-[0.82rem] font-medium transition-colors ${
-                      isActive
-                        ? "text-[var(--accent-strong)]"
-                        : "text-[var(--muted)] hover:text-[var(--heading)]"
-                    }`}
-                  >
-                    {item.label}
-                    {isActive ? (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-[var(--accent)]"
-                      />
-                    ) : null}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="grid h-9 w-9 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:text-[var(--accent-strong)]"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-          </button>
-
-          <div className="hidden sm:block">
-            <a href="#quiz" className="btn btn-primary btn-sm">
-              Take the quiz
-              <ArrowUpRight size={14} />
-            </a>
+          <div className="ink-links" ref={linksRef}>
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="ink-link"
+                aria-current={active === item.id ? "true" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+            <svg
+              className="ink-caret"
+              viewBox="0 0 10 6"
+              aria-hidden="true"
+              style={{ transform: `translateX(${caret.x}px)`, opacity: caret.on ? 1 : 0 }}
+            >
+              <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.3" />
+            </svg>
           </div>
 
-          <Dialog.Root open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger asChild>
-              <button
-                type="button"
-                className="grid h-9 w-9 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] lg:hidden"
-                aria-label="Open navigation menu"
+          <div className="ink-nav-end">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="ink-icon-btn"
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            >
+              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
+
+            <a href="#quiz" className="ink-btn ink-btn-ghost hidden sm:inline-flex">
+              Take the quiz
+            </a>
+
+            <button
+              type="button"
+              className="ink-icon-btn ink-menu-btn"
+              aria-expanded={open}
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((value) => !value)}
+            >
+              {open ? <X size={16} /> : <Menu size={16} />}
+            </button>
+          </div>
+        </nav>
+
+        {open ? (
+          <div className="ink-mobile">
+            {navItems.map((item, index) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="ink-link"
+                aria-current={active === item.id ? "true" : undefined}
+                onClick={() => setOpen(false)}
               >
-                <Menu size={17} />
-              </button>
-            </Dialog.Trigger>
-            <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-[60] bg-[rgba(18,10,38,0.45)] backdrop-blur-sm" />
-              <Dialog.Content className="fixed inset-x-3 top-3 z-[70] rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-[var(--shadow-lift)] sm:inset-x-auto sm:right-4 sm:w-[22rem]">
-                <div className="flex items-center justify-between">
-                  <Dialog.Title className="font-serif text-lg text-[var(--heading)]">
-                    Chapter map
-                  </Dialog.Title>
-                  <Dialog.Close asChild>
-                    <button
-                      type="button"
-                      className="grid h-8 w-8 place-items-center rounded-full border border-[var(--line)] text-[var(--muted)]"
-                      aria-label="Close navigation menu"
-                    >
-                      <X size={15} />
-                    </button>
-                  </Dialog.Close>
-                </div>
-                <Dialog.Description className="mt-1 text-[0.8rem] text-[var(--muted)]">
-                  Seven stops, from generative AI to the sources.
-                </Dialog.Description>
-                <nav aria-label="Mobile sections" className="mt-5">
-                  <ul className="grid gap-1">
-                    {navItems.map((item, index) => (
-                      <li key={item.id}>
-                        <a
-                          href={`#${item.id}`}
-                          onClick={() => setOpen(false)}
-                          className="flex items-center justify-between rounded-xl px-3 py-2.5 text-[0.92rem] text-[var(--ink)] hover:bg-[var(--surface-2)]"
-                        >
-                          <span>{item.label}</span>
-                          <span className="mono text-[0.65rem] text-[var(--muted)]">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-                <a
-                  href="#quiz"
-                  onClick={() => setOpen(false)}
-                  className="btn btn-primary mt-5 w-full"
-                >
-                  Check yourself
-                </a>
-              </Dialog.Content>
-            </Dialog.Portal>
-          </Dialog.Root>
-        </div>
+                <span>{item.label}</span>
+                <span className="ink-mono text-[10px] text-[var(--nf-faint)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : null}
       </div>
-      <div
-        aria-hidden="true"
-        className="h-[2px] origin-left bg-[linear-gradient(90deg,var(--accent),var(--lavender-300))]"
-        style={{ transform: `scaleX(${progress})` }}
-      />
     </header>
   );
 }

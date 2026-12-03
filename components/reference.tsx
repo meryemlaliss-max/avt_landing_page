@@ -1,5 +1,8 @@
-import { BookMarked, ExternalLink } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/ui-bits";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ExternalLink, Quote } from "lucide-react";
+import { InkReveal, NameMarquee, SectionHead, SourceGlyph } from "@/components/ink/bits";
 
 const references = [
   {
@@ -35,101 +38,192 @@ const references = [
   },
 ];
 
+const names = [
+  "Bolaños",
+  "Buil-Beltrán",
+  "Burchardt",
+  "Bywood",
+  "Chaume",
+  "Díaz-Cintas",
+  "Gonzalez-Vera",
+  "Pym",
+  "Szarkowska",
+];
+
 export function Reference() {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [page, setPage] = useState({ i: 0, n: 1 });
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const read = () => {
+      const card = el.firstElementChild as HTMLElement | null;
+      const step = card ? card.offsetWidth : el.clientWidth;
+      const per = Math.max(1, Math.round(el.clientWidth / Math.max(1, step)));
+      const n = Math.max(1, Math.ceil(references.length / per));
+      setPage({
+        i: Math.min(n - 1, Math.round(el.scrollLeft / Math.max(1, el.clientWidth - 1))),
+        n,
+      });
+    };
+    read();
+    el.addEventListener("scroll", read, { passive: true });
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(read) : null;
+    ro?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", read);
+      ro?.disconnect();
+    };
+  }, []);
+
+  const turn = (dir: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const atEnd = el.scrollLeft >= max - 4;
+    const atStart = el.scrollLeft <= 4;
+    if (dir > 0 && atEnd) el.scrollTo({ left: 0 });
+    else if (dir < 0 && atStart) el.scrollTo({ left: max });
+    else el.scrollBy({ left: dir * el.clientWidth });
+  };
+
+  const toPage = (i: number) =>
+    trackRef.current?.scrollTo({ left: i * (trackRef.current?.clientWidth ?? 0) });
+
   return (
-    <section id="reference" className="section-fit scroll-mt-24">
-      <div className="wrap flex min-h-0 flex-col justify-center">
-        <Reveal>
-          <div className="fit-head">
-            <SectionHeading
-              eyebrow="References"
-              title="Where this comes from"
-              lead="The chapter, its sources, and a note on the 2026 update."
-            />
-          </div>
-        </Reveal>
+    <section id="reference" className="ink-sec ink-pad">
+      <InkReveal>
+        <SectionHead
+          tag="References"
+          title={
+            <>
+              <span>Where this</span>
+              <span>
+                <span className="ink-serif">comes from</span>
+              </span>
+            </>
+          }
+          sub="The chapter, its sources, and a note on the 2026 update."
+        />
+      </InkReveal>
 
-        <div className="mt-4 grid min-h-0 gap-3 lg:grid-cols-[62fr_38fr]">
-          <Reveal delay={0.04} className="min-w-0">
-            <div className="card h-full overflow-hidden">
-              <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] px-3.5 py-2">
-                <div className="flex items-center gap-2">
-                  <BookMarked size={13} className="text-[var(--accent-strong)]" />
-                  <h3 className="font-serif text-[0.94rem] text-[var(--heading)]">
-                    Bibliography
-                  </h3>
-                </div>
-                <span className="mono text-[0.54rem] uppercase tracking-[0.12em] text-[var(--muted)]">
-                  10 sources
-                </span>
-              </div>
-              <ol className="grid gap-x-5 gap-y-1.5 px-3.5 py-2.5 sm:grid-cols-2">
-                {references.map((reference) => (
-                  <li
-                    key={reference.text}
-                    className={`flex gap-1.5 text-[0.66rem] leading-snug ${
-                      reference.focus ? "text-[var(--ink)]" : "text-[var(--muted)]"
-                    }`}
-                  >
-                    <span className="mono mt-0.5 shrink-0 text-[0.52rem] text-[var(--accent-strong)]">
-                      {reference.focus ? "★" : "·"}
+      <InkReveal delay={0.04}>
+        <div className="ink-frame">
+          <div className="border border-[var(--nf-line)] p-2 sm:p-3">
+            <div
+              className="ink-track"
+              ref={trackRef}
+              tabIndex={0}
+              aria-label="Bibliography"
+            >
+              {references.map((reference, index) => (
+                <figure key={reference.text} className="ink-quote-card">
+                  <div className="flex items-center justify-between">
+                    <span className="ink-mono text-[9px] uppercase tracking-[0.1em] text-[var(--nf-faint)]">
+                      source {String(index + 1).padStart(2, "0")}
                     </span>
+                    <Quote size={13} className="text-[var(--nf-faint)]" aria-hidden="true" />
+                  </div>
+                  <blockquote>{reference.text}</blockquote>
+                  <figcaption className="ink-quote-who">
+                    <SourceGlyph index={index} />
                     <span>
-                      {reference.text}
-                      {reference.focus ? (
-                        <span className="mono mt-0.5 block text-[0.5rem] uppercase tracking-[0.1em] text-[var(--accent-strong)]">
-                          Chapter 4 · pp. 181-212
-                        </span>
-                      ) : null}
+                      {reference.focus ? "Chapter 4 · pp. 181-212" : "Bibliography"}
                     </span>
-                  </li>
-                ))}
-              </ol>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-          </Reveal>
 
-          <div className="grid min-w-0 content-start gap-3">
-            <Reveal delay={0.06}>
-              <div className="card p-3">
-                <h3 className="font-serif text-[0.9rem] text-[var(--heading)]">
-                  Cite this chapter
-                </h3>
-                <p className="mt-1.5 font-serif text-[0.76rem] italic leading-snug text-[var(--ink)]">
-                  Bolaños García-Escribano, A. (2025). Technology. In{" "}
-                  <span className="not-italic">
-                    Practices, Education and Technology in Audiovisual Translation
-                  </span>{" "}
-                  (pp. 181-212). Routledge.
-                </p>
+            {page.n > 1 ? (
+              <div className="ink-tnav">
+                <button
+                  type="button"
+                  className="ink-icon-btn"
+                  onClick={() => turn(-1)}
+                  aria-label="Previous references"
+                >
+                  <ArrowLeft size={14} />
+                </button>
+                <div className="ink-dots">
+                  {Array.from({ length: page.n }, (_, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      className="ink-dot"
+                      aria-label={`Page ${index + 1}`}
+                      aria-current={page.i === index ? "true" : undefined}
+                      onClick={() => toPage(index)}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="ink-icon-btn"
+                  onClick={() => turn(1)}
+                  aria-label="Next references"
+                >
+                  <ArrowRight size={14} />
+                </button>
               </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="rounded-[var(--radius)] border border-[color-mix(in_srgb,var(--warn)_30%,transparent)] bg-[var(--warn-soft)] p-3">
-                <p className="mono text-[0.52rem] uppercase tracking-[0.14em] text-[var(--warn)]">
-                  About the 2026 update
-                </p>
-                <p className="mt-1 text-[0.72rem] leading-snug text-[var(--warn)]">
-                  The comparisons and the RTÉ case study draw on vendor releases.
-                  They update the chapter and are not peer-reviewed. Verify before
-                  citing.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <p className="flex items-start gap-2 text-[0.68rem] leading-snug text-[var(--muted)]">
-                <ExternalLink
-                  size={11}
-                  className="mt-0.5 shrink-0 text-[var(--accent-strong)]"
-                  aria-hidden="true"
-                />
-                Product names belong to their owners and appear for teaching only.
-                No affiliation is implied.
-              </p>
-            </Reveal>
+            ) : null}
           </div>
         </div>
+
+        <NameMarquee names={names} label="Authors cited" />
+      </InkReveal>
+
+      <div className="mt-4 grid gap-3 lg:grid-cols-3">
+        <InkReveal delay={0.04}>
+          <div className="ink-card h-full">
+            <p className="ink-label">Cite this chapter</p>
+            <p className="mt-2 font-serif text-[13px] italic leading-relaxed text-[var(--nf-soft)]">
+              Bolaños García-Escribano, A. (2025). Technology. In{" "}
+              <span className="not-italic">
+                Practices, Education and Technology in Audiovisual Translation
+              </span>{" "}
+              (pp. 181-212). Routledge.
+            </p>
+          </div>
+        </InkReveal>
+
+        <InkReveal delay={0.08}>
+          <div
+            className="h-full border p-4"
+            style={{
+              borderColor: "color-mix(in srgb, #b15408 35%, transparent)",
+              background: "color-mix(in srgb, #b15408 6%, var(--nf-paper))",
+            }}
+          >
+            <p className="ink-label" style={{ color: "#b15408" }}>
+              About the 2026 update
+            </p>
+            <p className="mt-2 text-[11.5px] leading-snug" style={{ color: "#b15408" }}>
+              The comparisons and the RTÉ case study draw on vendor releases. They update
+              the chapter and are not peer-reviewed. Verify before citing.
+            </p>
+          </div>
+        </InkReveal>
+
+        <InkReveal delay={0.12}>
+          <div className="ink-card h-full">
+            <p className="ink-label">Note</p>
+            <p className="mt-2 flex items-start gap-2 text-[11.5px] leading-snug text-[var(--nf-muted)]">
+              <ExternalLink
+                size={11}
+                className="mt-0.5 shrink-0 text-[var(--nf-faint)]"
+                aria-hidden="true"
+              />
+              Product names belong to their owners and appear for teaching only. No
+              affiliation is implied.
+            </p>
+            <p className="mt-2 text-[11.5px] leading-snug text-[var(--nf-muted)]">
+              Screens are illustrative recreations of the interfaces described in the
+              chapter, not official product screenshots.
+            </p>
+          </div>
+        </InkReveal>
       </div>
     </section>
   );
